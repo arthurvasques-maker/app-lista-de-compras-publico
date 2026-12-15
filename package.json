@@ -1,0 +1,30 @@
+{
+  "name": "lista-de-compras",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "emulators": "firebase emulators:start --only database"
+  },
+  "dependencies": {
+    "firebase": "^10.14.1",
+    "framer-motion": "^12.42.2",
+    "next": "^14.2.5",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.4.8",
+    "@testing-library/react": "^16.0.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@vitejs/plugin-react": "^4.3.1",
+    "firebase-tools": "^15.24.0",
+    "jsdom": "^24.1.1",
+    "sharp": "^0.35.6",
+    "vitest": "^1.6.0"
+  }
+}

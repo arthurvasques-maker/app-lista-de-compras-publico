@@ -1,0 +1,155 @@
+.itemRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  list-style: none;
+}
+
+.rowTop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rowBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.tagsDisplay {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.itemRow.checked {
+  opacity: 0.6;
+}
+
+.itemTitle {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.quantity {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.quantityVerde {
+  color: var(--quantity-accent-verde);
+}
+
+.quantityVermelho {
+  color: var(--quantity-accent-vermelho);
+}
+
+.quantityAzul {
+  color: var(--quantity-accent-azul);
+}
+
+.quantityLaranja {
+  color: var(--quantity-accent-laranja);
+}
+
+.quantityRoxo {
+  color: var(--quantity-accent-roxo);
+}
+
+.quantityAmarelo {
+  color: var(--quantity-accent-amarelo);
+}
+
+.quantityRosa {
+  color: var(--quantity-accent-rosa);
+}
+
+.quantityCiano {
+  color: var(--quantity-accent-ciano);
+}
+
+.priceBadge {
+  background: var(--price-bg);
+  color: var(--price-text);
+  font-family: var(--font-price);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+}
+
+.rowActions {
+  display: inline-flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.editForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px 140px auto;
+  gap: 10px;
+  grid-column: 1 / -1;
+}
+
+.editActions {
+  display: flex;
+  gap: 8px;
+}
+
+/* Mesmo problema e mesma solução do ItemForm: abaixo de 600px as colunas
+   fixas (96px + 140px) + botões não cabem numa linha só. Empilha em 2
+   linhas: nome sozinho em cima, quantidade+valor+ações embaixo. */
+@media (max-width: 600px) {
+  .editForm {
+    grid-template-columns: 1fr 1fr auto;
+  }
+
+  .fieldName {
+    grid-column: 1 / -1;
+  }
+}
+
+.field,
+.fieldQuantity {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display);
+  padding: 0 12px;
+  min-height: 46px;
+  width: 100%;
+}
+
+.dragHandle {
+  cursor: grab;
+  color: var(--text-muted);
+  font-size: 16px;
+  user-select: none;
+}
+
+.tagsRow {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.categoriaRow {
+  grid-column: 1 / -1;
+}
+
+.valorRealRow {
+  grid-column: 1 / -1;
+}
+

@@ -1,0 +1,16 @@
+# Configuração de build da Netlify, versionada de propósito: o repositório
+# é a fonte da verdade, não o painel. Ver decisão 2 da spec do deploy.
+#
+# NENHUM valor de variável de ambiente entra aqui — este arquivo é público.
+# As 7 chaves NEXT_PUBLIC_FIREBASE_* ficam no painel da Netlify.
+
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  # Next 14 é testado contra o Node 20 LTS. O ambiente local do Arthur roda
+  # Node 24; fixar 20 aqui evita que a Netlify escolha sozinha uma versão
+  # diferente a cada build. A divergência local/Netlify é conhecida e
+  # aceita — o log do deploy e o smoke test cobrem o risco.
+  NODE_VERSION = "20"

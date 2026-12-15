@@ -1,0 +1,13 @@
+{
+  "rules": {
+    "shopping-lists": {
+      "$listId": {
+        ".read": true,
+        ".write": true,
+        ".indexOn": ["createdAt"]
+      }
+    },
+    ".read": false,
+    ".write": false
+  }
+}

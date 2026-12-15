@@ -1,0 +1,36 @@
+.wrap {
+  display: grid;
+  gap: 12px;
+}
+
+.monthGroup {
+  padding: 14px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.monthTitle {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--quantity-accent-verde);
+  text-transform: capitalize;
+  margin: 0 0 10px;
+}
+
+.itemList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.emptyState {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+}

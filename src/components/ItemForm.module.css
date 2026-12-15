@@ -1,0 +1,103 @@
+.addForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px 160px auto;
+  gap: 10px;
+  align-items: start;
+}
+
+/* Abaixo de 600px as colunas fixas (96px + 160px) + botão não cabem mais
+   numa linha só e espremiam o campo de nome a 0px. Empilha em 2 linhas:
+   nome sozinho em cima, quantidade+valor+botão embaixo. */
+@media (max-width: 600px) {
+  .addForm {
+    grid-template-columns: 1fr 1fr auto;
+  }
+
+  .fieldName {
+    grid-column: 1 / -1;
+  }
+}
+
+.field,
+.fieldQuantity {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display);
+  min-height: 54px;
+  padding: 0 16px;
+  outline: none;
+}
+
+.fieldQuantity {
+  text-align: center;
+  font-weight: 700;
+}
+
+.primaryBtn {
+  min-height: 54px;
+  padding: 0 18px;
+  font-size: 15px;
+}
+
+.btnPrimaryVerde {
+  background: var(--accent-verde);
+  color: var(--accent-verde-on);
+}
+
+.btnPrimaryVermelho {
+  background: var(--accent-vermelho);
+  color: var(--accent-vermelho-on);
+}
+
+.btnPrimaryAzul {
+  background: var(--accent-azul);
+  color: var(--accent-azul-on);
+}
+
+.btnPrimaryLaranja {
+  background: var(--accent-laranja);
+  color: var(--accent-laranja-on);
+}
+
+.btnPrimaryRoxo {
+  background: var(--accent-roxo);
+  color: var(--accent-roxo-on);
+}
+
+.btnPrimaryAmarelo {
+  background: var(--accent-amarelo);
+  color: var(--accent-amarelo-on);
+}
+
+.btnPrimaryRosa {
+  background: var(--accent-rosa);
+  color: var(--accent-rosa-on);
+}
+
+.btnPrimaryCiano {
+  background: var(--accent-ciano);
+  color: var(--accent-ciano-on);
+}
+
+.tagsRow {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

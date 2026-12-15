@@ -1,0 +1,36 @@
+name: Backup diário da lista de compras
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/backup-lista-compras.mjs
+            scripts/backupHelpers.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Backup Família A
+        run: node scripts/backup-lista-compras.mjs
+        env:
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL_FAMILIA_A }}
+          BACKUP_LIST_ID: ${{ secrets.BACKUP_LIST_ID_FAMILIA_A }}
+          BACKUP_FAMILY_FOLDER: familia-a
+          BACKUP_REPO: ${{ secrets.BACKUP_REPO }}
+          BACKUP_REPO_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}
+      - name: Backup Família B
+        run: node scripts/backup-lista-compras.mjs
+        env:
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL_FAMILIA_B }}
+          BACKUP_LIST_ID: ${{ secrets.BACKUP_LIST_ID_FAMILIA_B }}
+          BACKUP_FAMILY_FOLDER: familia-b
+          BACKUP_REPO: ${{ secrets.BACKUP_REPO }}
+          BACKUP_REPO_TOKEN: ${{ secrets.BACKUP_REPO_TOKEN }}

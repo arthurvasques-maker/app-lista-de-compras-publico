@@ -1,0 +1,113 @@
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.tagsFiltro {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.tab,
+.tabActiveVerde,
+.tabActiveVermelho,
+.tabActiveAzul,
+.tabActiveLaranja,
+.tabActiveRoxo,
+.tabActiveAmarelo,
+.tabActiveRosa,
+.tabActiveCiano {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tab {
+  background: var(--tab-inactive-bg);
+  color: var(--tab-inactive-text);
+}
+
+.tabActiveVerde {
+  background: var(--accent-verde);
+  color: var(--accent-verde-on);
+}
+
+.tabActiveVermelho {
+  background: var(--accent-vermelho);
+  color: var(--accent-vermelho-on);
+}
+
+.tabActiveAzul {
+  background: var(--accent-azul);
+  color: var(--accent-azul-on);
+}
+
+.tabActiveLaranja {
+  background: var(--accent-laranja);
+  color: var(--accent-laranja-on);
+}
+
+.tabActiveRoxo {
+  background: var(--accent-roxo);
+  color: var(--accent-roxo-on);
+}
+
+.tabActiveAmarelo {
+  background: var(--accent-amarelo);
+  color: var(--accent-amarelo-on);
+}
+
+.tabActiveRosa {
+  background: var(--accent-rosa);
+  color: var(--accent-rosa-on);
+}
+
+.tabActiveCiano {
+  background: var(--accent-ciano);
+  color: var(--accent-ciano-on);
+}
+
+.itemList {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.emptyState {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+}
+
+.tabSemCategoria,
+.tabAtivaSemCategoria {
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tabSemCategoria {
+  background: var(--tab-inactive-bg);
+  color: var(--text-muted);
+  border: 1px dashed var(--text-muted);
+}
+
+.tabAtivaSemCategoria {
+  background: var(--text-muted);
+  color: var(--surface);
+  border: 1px dashed var(--text-muted);
+}

@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "projeto-firebase-familia-a",
+    "familia-b": "projeto-firebase-familia-b"
+  }
+}

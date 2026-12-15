@@ -1,0 +1,94 @@
+.wrap {
+  display: grid;
+  gap: 16px;
+}
+
+.erro {
+  color: #b3392c;
+  font-family: var(--font-display);
+  font-size: 13px;
+}
+
+.lista {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.dragHandle {
+  cursor: grab;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.nome {
+  flex: 1;
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.swatch,
+.swatchOpcao {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.paleta {
+  display: flex;
+  gap: 6px;
+}
+
+.novaForm {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.novaFormPaleta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.swatchVerde {
+  background: var(--accent-verde);
+}
+.swatchVermelho {
+  background: var(--accent-vermelho);
+}
+.swatchAzul {
+  background: var(--accent-azul);
+}
+.swatchLaranja {
+  background: var(--accent-laranja);
+}
+.swatchRoxo {
+  background: var(--accent-roxo);
+}
+.swatchAmarelo {
+  background: var(--accent-amarelo);
+}
+.swatchRosa {
+  background: var(--accent-rosa);
+}
+.swatchCiano {
+  background: var(--accent-ciano);
+}

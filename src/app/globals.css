@@ -1,0 +1,165 @@
+:root {
+  color-scheme: light;
+  --bg: #fbf4e4;
+  --surface: #ffffff;
+  --text: #2a2a2a;
+  --text-muted: #8a8472;
+  --accent-verde: #2f8f3b;
+  --accent-verde-on: #ffffff;
+  --quantity-accent-verde: #1f6b28;
+  --accent-vermelho: #c0392b;
+  --accent-vermelho-on: #ffffff;
+  --quantity-accent-vermelho: #c0392b;
+  --accent-azul: #2566a8;
+  --accent-azul-on: #ffffff;
+  --quantity-accent-azul: #1c4d7d;
+  --accent-laranja: #a1530f;
+  --accent-laranja-on: #ffffff;
+  --quantity-accent-laranja: #7c3f0a;
+  --accent-roxo: #6a3fa0;
+  --accent-roxo-on: #ffffff;
+  --quantity-accent-roxo: #52307d;
+  --accent-amarelo: #a98307;
+  --accent-amarelo-on: #1f1700;
+  --quantity-accent-amarelo: #7a5f05;
+  --accent-rosa: #a83368;
+  --accent-rosa-on: #ffffff;
+  --quantity-accent-rosa: #832750;
+  --accent-ciano: #12798a;
+  --accent-ciano-on: #ffffff;
+  --quantity-accent-ciano: #0d5c69;
+  --tab-inactive-bg: #eadfc4;
+  --tab-inactive-text: #6b6350;
+  --tag-dot: #8a6d3f;
+  --tag-dot-on: #ffffff;
+  --price-bg: #f2b705;
+  --price-text: #221700;
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-price: var(--font-space-mono), ui-monospace, monospace;
+  --radius-lg: 12px;
+  --radius-md: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #121110;
+    --surface: #1c1b18;
+    --text: #edeae0;
+    --text-muted: #8f8b85;
+    --accent-verde: #3fa34c;
+    --accent-verde-on: #0a1a0c;
+    --quantity-accent-verde: #5fcb6e;
+    --accent-vermelho: #e05a4a;
+    --accent-vermelho-on: #0a0605;
+    --quantity-accent-vermelho: #e05a4a;
+    --accent-azul: #5b9bdb;
+    --accent-azul-on: #081521;
+    --quantity-accent-azul: #7fb8ea;
+    --accent-laranja: #e0882f;
+    --accent-laranja-on: #1f1204;
+    --quantity-accent-laranja: #eba455;
+    --accent-roxo: #a37bd1;
+    --accent-roxo-on: #160b23;
+    --quantity-accent-roxo: #bd9fe0;
+    --accent-amarelo: #e0b93f;
+    --accent-amarelo-on: #221a04;
+    --quantity-accent-amarelo: #ecca6c;
+    --accent-rosa: #dd6fa0;
+    --accent-rosa-on: #210a17;
+    --quantity-accent-rosa: #e792b8;
+    --accent-ciano: #4fb8cc;
+    --accent-ciano-on: #04191c;
+    --quantity-accent-ciano: #7ccddb;
+    --tab-inactive-bg: #242322;
+    --tab-inactive-text: #8f8b85;
+    --tag-dot: #c9a877;
+    --tag-dot-on: #241a08;
+    --price-bg: #f2b705;
+    --price-text: #221700;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-display);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.avisosFixos {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 84px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+}
+
+.avisosFixos > * {
+  width: 100%;
+  max-width: 680px;
+}
+
+.btn {
+  border: 0;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btnPrimary {
+  background: var(--accent-verde);
+  color: var(--accent-verde-on);
+}
+
+.btnSecondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--tab-inactive-bg);
+}
+
+.btnDanger {
+  background: var(--surface);
+  color: #b3392c;
+  border: 1px solid #b3392c55;
+}
+
+.field {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display);
+  min-height: 44px;
+  padding: 0 16px;
+  outline: none;
+}

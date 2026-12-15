@@ -1,0 +1,104 @@
+.wrap {
+  display: grid;
+  gap: 16px;
+}
+
+.emptyState {
+  padding: 24px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+}
+
+.abas {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.aba,
+.abaAtiva {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.aba {
+  background: var(--tab-inactive-bg);
+  color: var(--tab-inactive-text);
+}
+
+.abaAtiva {
+  background: var(--accent-verde);
+  color: var(--accent-verde-on);
+}
+
+.seletor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.modoToggle {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.modoBotao,
+.modoBotaoAtivo {
+  border: 0;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+.modoBotao {
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--tab-inactive-bg);
+}
+
+.modoBotaoAtivo {
+  background: var(--accent-verde);
+  color: var(--accent-verde-on);
+}
+
+.mesLabel {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: capitalize;
+  min-width: 160px;
+  text-align: center;
+}
+
+.cardTotal {
+  display: grid;
+  gap: 4px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+}
+
+.cardTotalRotulo {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: capitalize;
+}
+
+.cardTotalValor {
+  font-family: var(--font-price);
+  font-size: 28px;
+}

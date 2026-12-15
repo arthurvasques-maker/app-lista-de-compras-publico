@@ -1,0 +1,43 @@
+.vazio {
+  padding: 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-family: var(--font-display);
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.cabecalho {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.nome {
+  font-weight: 700;
+}
+
+.valor {
+  font-family: var(--font-price);
+  color: var(--text-muted);
+}
+
+.trilha {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--tab-inactive-bg);
+  overflow: hidden;
+}
+
+.barra {
+  height: 100%;
+  border-radius: 999px;
+}

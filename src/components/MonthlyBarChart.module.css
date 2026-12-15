@@ -1,0 +1,49 @@
+.wrap {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 12px 4px 0;
+}
+
+.coluna {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-family: var(--font-display);
+  color: var(--text);
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.valor {
+  font-family: var(--font-price);
+  font-size: 10px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.svgBarra {
+  width: 100%;
+  max-width: 32px;
+  height: 100px;
+}
+
+.retangulo {
+  fill: var(--tab-inactive-bg);
+}
+
+.retanguloSelecionado {
+  fill: var(--accent-verde);
+}
+
+.rotulo {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
