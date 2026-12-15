@@ -1,35 +1,40 @@
 # Lista de Compras
 
-Aplicativo de lista de compras compartilhada em tempo real, construído para uso real por duas famílias diferentes (cada uma com seus próprios dados, isolados). Começou como a reformulação de um site antigo em HTML/JS puro e evoluiu, feature por feature, até um PWA instalável.
+Esse é um app de lista de compras que eu fiz pra minha própria família usar de verdade no dia a dia — não é um projeto de mentirinha só pra mostrar no portfólio, é algo que a gente usa mesmo pra fazer compra no mercado. Depois acabei adaptando pra uma segunda família usar também, cada uma com seus próprios dados.
+
+## Por que eu fiz isso
+
+Lá em casa a gente usava um site bem simples (HTML/JS puro) feito tempo atrás, meio cru, sem login, só por link. Resolvi refazer do zero, mas melhor: mais organizado, mais bonito, e com mais coisa útil. Foi crescendo aos poucos, uma ideia puxando a outra.
 
 ## O que o app faz
 
-- **Lista compartilhada em tempo real** — qualquer pessoa da família vê a lista atualizar na hora, em qualquer dispositivo.
-- **Categorias e tags customizáveis** — a família organiza a lista do seu próprio jeito (categorias próprias, tags de setor do mercado).
-- **Histórico de compras com valor real** — separa o "momento da compra" (rápido, sem fricção) do registro financeiro (assíncrono), resolvendo a tensão entre marcar um item rápido no mercado e registrar o preço com calma depois.
-- **Captura de nota fiscal por texto colado** — reconhece o texto de um cupom fiscal colado manualmente, casa os itens com o histórico por data+nome, detecta duplicidade e distribui desconto proporcionalmente — sem nunca armazenar CPF.
-- **Dashboard de gastos** — agregação por categoria e por período (semana/mês/semestre/ano), com gráfico de evolução.
-- **Reordenação manual por arrastar**, reciclagem de item comprado (volta pra lista sem perder o histórico do mês anterior), tema claro/escuro.
-- **PWA instalável** — ícone na tela de início, abre em tela cheia, sem Service Worker (não é mais exigido pelo Chrome para instalação).
-- **Multiusuário por projeto isolado** — cada família tem seu próprio projeto Firebase e site, com um token de acesso forte na URL em vez de login — simples o bastante pro uso real da família, sem abrir mão de isolamento de dados.
+- **Lista em tempo real** — todo mundo da família vê a lista atualizando na hora, em qualquer celular/computador, sem precisar atualizar a página.
+- **Categorias e tags do seu jeito** — dá pra criar suas próprias categorias (tipo "Mercado", "Farmácia") e marcar de qual setor é cada item.
+- **Histórico de compras e quanto foi gasto** — o problema era que, correndo no mercado, ninguém para pra digitar o preço certinho. Então separei: marcar o item como comprado é rápido, e o preço real você confirma depois, com calma, sem pressa nenhuma.
+- **Ler nota fiscal colando o texto do cupom** — você cola o texto da nota fiscal e o app reconhece cada item sozinho, casa com o que já tava na lista, avisa se tem item repetido, e nunca guarda o CPF de ninguém (isso era importante pra mim, privacidade em primeiro lugar).
+- **Gráfico de gastos** — quanto foi gasto por categoria, por semana, mês, semestre ou ano.
+- **Arrastar pra reordenar**, "reciclar" um item que foi comprado de novo (ele volta pra lista sem perder o histórico do mês passado), e tema claro/escuro.
+- **Dá pra instalar como app de verdade** — vira um ícone na tela inicial do celular, abre em tela cheia, parece um app nativo mesmo sendo um site.
+- **Cada família tem seus dados separados** — em vez de todo mundo dividir o mesmo banco de dados (o que seria mais simples de configurar), preferi deixar cada família isolada de verdade, cada uma com seu próprio espaço — mais seguro e mais justo com a privacidade de cada uma.
 
-## Stack
+## Com o que eu construí
 
-Next.js (App Router) + React, JavaScript puro, Firebase Realtime Database, Vitest + React Testing Library + Firebase Local Emulator Suite para testes, deploy na Netlify (um site por família), backup diário automatizado via GitHub Actions.
+Next.js e React (JavaScript, sem TypeScript ainda), Firebase pra guardar os dados em tempo real, testes automatizados (Vitest), e hospedado na Netlify.
 
-## Como foi construído
+## Como eu trabalhei nisso
 
-Todo o processo de engenharia está documentado em [`docs/superpowers/`](docs/superpowers/): specs escritas antes de cada feature, planos de implementação quebrados em tasks pequenas, TDD (teste primeiro, depois a implementação), e revisão de código ao final de cada etapa. Decisões técnicas com mais de uma alternativa — como separar os projetos Firebase por família em vez de usar um banco só multi-tenant — foram registradas com o raciocínio e os trade-offs considerados, não só a escolha final.
+Isso foi o que mais gostei de fazer: antes de sair escrevendo código, eu escrevia um documento explicando o que eu queria construir e por quê, depois um plano quebrando em passos pequenos, e só depois ia pro código — sempre escrevendo um teste primeiro pra saber se tava funcionando certo. Tudo isso tá guardado na pasta [`docs/superpowers/`](docs/superpowers/), incluindo as vezes que mudei de ideia no meio do caminho e o porquê.
 
-> Nota: este repositório é uma cópia do projeto real, com tokens de acesso, IDs de projeto e identificação das famílias substituídos por valores de exemplo antes da publicação.
+Fiz isso tudo usando IA como parceira de programação — não pra fazer por mim, mas pra me ensinar enquanto eu construía. Toda decisão técnica (tipo separar os dados por família em vez de misturar tudo) eu discuti antes de decidir, entendendo o porquê de cada escolha.
 
-## Rodando localmente
+> Esse repositório é uma cópia do projeto de verdade, só que com as senhas de acesso, nomes das famílias e outros dados sensíveis trocados por exemplos, pra poder mostrar sem expor a privacidade de ninguém.
+
+## Pra rodar na sua máquina
 
 ```bash
 npm install
-npm run emulators   # Firebase Local Emulator Suite, outro terminal
 npm run dev
-npm test             # suíte de testes (Vitest)
+npm test
 ```
 
-Precisa de um arquivo `.env.local` com as variáveis `NEXT_PUBLIC_FIREBASE_*` (veja `.env.local.example`) apontando pra um projeto Firebase próprio.
+Precisa criar um arquivo `.env.local` com as chaves do seu próprio projeto Firebase (o `.env.local.example` mostra quais variáveis precisa preencher).
